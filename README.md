@@ -1,6 +1,6 @@
-# 💰 Sistema de Gestão de Despesas Pessoais 
+# 💰 Sistema de Gestão de Despesas Pessoais
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
 ![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-000000?style=for-the-badge&logo=intellij-idea&logoColor=white)
 
@@ -22,7 +22,7 @@ O foco técnico foi implementar uma arquitetura **MVC com DAO** manualmente, sem
 
 ## 🛠 Tecnologias Utilizadas
 
-* **Java 18+**: 
+* **Java 18+**: Linguagem principal da aplicação.
 * **JDBC (Java Database Connectivity)**: Camada de conexão pura com o banco.
 * **MySQL 8**: Banco de dados relacional.
 * **Maven**: Gerenciamento de dependências.
@@ -47,4 +47,24 @@ CREATE TABLE despesas (
     FOREIGN KEY (categoria_id) REFERENCES categorias(id)
 );
 ```
+
+## 📁 Estrutura e Como Executar
+
+```text
+projetoDespesas/
+├── pom.xml
+└── src/main/java/
+    └── ... (Program.java, DAO e classes de conexão JDBC)
+```
+
+1. **Banco de Dados**: Crie o schema no MySQL 8+ e execute os comandos SQL da seção acima para criar as tabelas `categorias` e `despesas`.
+2. **Credenciais JDBC**: Ajuste a URL, usuário e senha do MySQL na classe de conexão dentro de `projetoDespesas/src/main/java/`.
+3. **Compilar e Executar**:
+   ```bash
+   cd projetoDespesas
+   mvn compile
+   ```
+   Em seguida, execute a classe principal `Program.java` pela sua IDE (IntelliJ IDEA / Eclipse / VS Code) ou via Maven.
+
+---
 Desenvolvido por **Gabriel Vitório**
